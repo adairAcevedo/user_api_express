@@ -1,11 +1,16 @@
 const express = require('express')
 const app = express();
 const utils = require('./utils')
-app.set("PORT", 3000)
+
+app.set("PORT", process.env.PORT || 3000)
 
 app.use(express.json())
 
 let users = [{name: "tavo perez", email: "tavo@gmail.com", age: 28, id: 1}];
+
+app.get("/isAlive", (request, response) =>{
+    response.sendStatus(204)
+})
 
 app.get("/users",(request, response) =>{
     console.log(`get list users`)
@@ -33,6 +38,7 @@ app.post("/users", (request, response) =>{
 app.use((request, response)=> {
     response.status(404).send('not found page')
 })
+
 
 // app.put("/users",(request, response) =>{
 //     response.status(200).json({message: "user update suceesfuly"})
